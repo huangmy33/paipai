@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "package": "planet_travel_weekly_framework",
+    "language": "zh-CN",
+    "style": "清澈童话/小王子式",
+    "version": "1.0"
+  },
+  "writing_rules": [
+    "叙述视角：以“星旅人”第一人称叙述，并用第二人称“你”对用户说话。",
+    "句子气质：短句、干净、带一点点天真的哲思；少用口号式鸡汤。",
+    "表达优先：用风、沙、雾、灯、井、花、日落等意象写情绪；尽量不直接下结论。",
+    "治愈方式：不是“解决问题”，而是“命名—理解—陪伴—一个小动作”。",
+    "每周结构稳定：开场一句“我本周去了哪里”；中段列星球；结尾一句轻轻的赠言。"
+  ],
+  "template": {
+    "meta": {
+      "report_type": "planet_travel_weekly",
+      "week_range": "YYYY-MM-DD~YYYY-MM-DD",
+      "user_nickname": "可选",
+      "narrator": "星旅人",
+      "language_style": "清澈童话/小王子式",
+      "version": "1.0"
+    },
+    "input_signals": {
+      "dominant_emotions": [
+        {
+          "emotion": "anxiety",
+          "intensity_0_100": 0,
+          "keywords": [""]
+        },
+        {
+          "emotion": "loneliness",
+          "intensity_0_100": 0,
+          "keywords": [""]
+        }
+      ],
+      "notable_moments": [
+        {
+          "when": "周一/周二…或时间戳",
+          "tag": "触发点",
+          "brief": "一句话描述"
+        }
+      ]
+    },
+    "opening": {
+      "title": "《本周的心里星图》",
+      "one_line_hook": "一句很短的开头（像翻开一本小书）",
+      "setting_line": "一句交代：我从哪里出发，来到你的宇宙"
+    },
+    "itinerary": {
+      "planet_count": 0,
+      "planets": [
+        {
+          "planet_id": "P1",
+          "planet_name": "可爱又准确的星球名（例：风太急星/回声星/慢慢亮星）",
+          "emotion_core": "anxiety",
+          "weather_metaphor": "用天气/地貌写情绪（风、沙、雾、潮汐…）",
+          "signature_object": "一个物件（灯/井/玫瑰/围巾/钟表…）",
+          "arrival_line": "到达第一句（童话感）",
+          "encounter": {
+            "who_or_what": "我遇见了……（可以是小生物/风/影子/邮差等）",
+            "mini_dialogue": [
+              { "speaker": "我", "line": "一句提问或描述" },
+              { "speaker": "它", "line": "一句回答（朴素但刺中）" }
+            ]
+          },
+          "healing_action": {
+            "action": "一个很小、很具体的动作（放一盏灯/系一条绳/画一个圈…）",
+            "meaning": "动作背后的理解（不说教）"
+          },
+          "takeaway_line": "这一站带走的一句话（轻、短）",
+          "suggested_visuals": [
+            "2-4条画面关键词，用于文生图/视频（不写长段）"
+          ],
+          "voiceover_paragraph": "这一星球对应的旁白成段文本（建议 80-150 字，按你们时长调）"
+        }
+      ]
+    },
+    "closing": {
+      "map_summary": "用一两句把本周情绪走势写成星图变化（由暗到亮/由急到慢…）",
+      "gift_line": "给“你”的一句赠言（像小王子那种轻）",
+      "next_week_teaser": "下周可能会去的星球（1句，留一点好奇）"
+    },
+    "output_for_video": {
+      "duration_hint_seconds": 45,
+      "structure": [
+        { "time": "0-5", "shot": "开场宇宙+标题", "vo_ref": "opening.one_line_hook" },
+        { "time": "5-35", "shot": "按 planets 顺序快剪/或慢镜头", "vo_ref": "itinerary.planets[].voiceover_paragraph" },
+        { "time": "35-45", "shot": "星图收束+赠言", "vo_ref": "closing.gift_line" }
+      ],
+      "on_screen_text_rule": "每段不超过12字，像书页上的小句子",
+      "music_mood": "温柔/微微孤独/有光"
+    }
+  },
+  "example_instance": {
+    "meta": {
+      "report_type": "planet_travel_weekly",
+      "week_range": "2026-06-01~2026-06-07",
+      "user_nickname": "你",
+      "narrator": "星旅人",
+      "language_style": "清澈童话/小王子式",
+      "version": "1.0"
+    },
+    "opening": {
+      "title": "《本周的心里星图》",
+      "one_line_hook": "我把耳朵贴近你的宇宙，听见星星在叹气。",
+      "setting_line": "于是我把披风系紧，从你的眼神里出发。"
+    },
+    "itinerary": {
+      "planet_count": 2,
+      "planets": [
+        {
+          "planet_id": "P1",
+          "planet_name": "风太急星",
+          "emotion_core": "anxiety",
+          "weather_metaphor": "风像催促，沙像待办清单，一粒一粒打在心上。",
+          "signature_object": "一只没有指针的钟",
+          "arrival_line": "我刚落地，就被风推着走，好像停下来会犯错。",
+          "encounter": {
+            "who_or_what": "我遇见了风里的一位小邮差",
+            "mini_dialogue": [
+              { "speaker": "我", "line": "你为什么跑得这样快？" },
+              { "speaker": "它", "line": "因为你把“明天”写得太大了。" }
+            ]
+          },
+          "healing_action": {
+            "action": "我把那只没有指针的钟，轻轻放进你的口袋里。",
+            "meaning": "不是让时间消失，而是让你不必一直盯着它。"
+          },
+          "takeaway_line": "有些急，是因为你太想把自己送到安全的地方。",
+          "suggested_visuals": ["微风卷沙", "小披风女孩", "无指针钟表近景", "金色裂纹修复"],
+          "voiceover_paragraph": "这颗星球的风很急，像在替你催促你自己。我看见你把“明天”握得太紧，手心都出汗了。于是我没有劝你慢一点，我只是把一只没有指针的钟交给你。你可以把它当作一个提醒：有时，停一下，不等于落后。"
+        },
+        {
+          "planet_id": "P2",
+          "planet_name": "回声很长星",
+          "emotion_core": "loneliness",
+          "weather_metaphor": "这里没有风，只有回声，回声把一句话反复说给自己听。",
+          "signature_object": "一盏小灯",
+          "arrival_line": "我喊了一声“我在”，它回了好多次，却没有人回答。",
+          "encounter": {
+            "who_or_what": "我遇见了一只躲在石头后的小狐狸影子",
+            "mini_dialogue": [
+              { "speaker": "我", "line": "你为什么不出来？" },
+              { "speaker": "它", "line": "因为出来就要被看见，而被看见有点疼。" }
+            ]
+          },
+          "healing_action": {
+            "action": "我把小灯放在石头旁，不追问它什么时候出现。",
+            "meaning": "陪伴不是抓住你，而是给你一个可以靠近的光。"
+          },
+          "takeaway_line": "孤独有时候不是没有人，是你把门关得太温柔。",
+          "suggested_visuals": ["空旷谷底", "一盏灯点亮", "狐狸影子一闪", "星图上出现微光点"],
+          "voiceover_paragraph": "这颗星球很安静，安静到连回声都像是你自己。你不是不需要人，你只是害怕被看见以后，还要解释。于是我不催你开门。我只在门口留了一盏小灯。等你愿意的时候，你就会发现：光一直在，并不要求你立刻变勇敢。"
+        }
+      ]
+    },
+    "closing": {
+      "map_summary": "本周你的星图从急促的风，走向一盏更稳定的灯。你没有一下子快乐起来，但你开始更像你自己。",
+      "gift_line": "你不必把所有情绪都赶走。你只要学会让它们有地方坐下。",
+      "next_week_teaser": "下周，我想去看看那颗你总是轻轻藏起来的“温柔星”。"
+    },
+    "output_for_video": {
+      "duration_hint_seconds": 45,
+      "structure": [
+        { "time": "0-6", "shot": "书页翻开+星图标题", "vo_ref": "opening.one_line_hook" },
+        { "time": "6-24", "shot": "风太急星：风沙/钟/小邮差", "vo_ref": "itinerary.planets[0].voiceover_paragraph" },
+        { "time": "24-40", "shot": "回声很长星：空谷/灯/狐狸影子", "vo_ref": "itinerary.planets[1].voiceover_paragraph" },
+        { "time": "40-45", "shot": "星图收束+赠言字幕", "vo_ref": "closing.gift_line" }
+      ],
+      "on_screen_text_rule": "每段不超过12字，像书页上的小句子",
+      "music_mood": "温柔/微微孤独/有光"
+    }
+  }
+}
+

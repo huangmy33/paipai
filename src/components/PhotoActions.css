@@ -1,0 +1,50 @@
+.photo-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.photo-actions__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.photo-actions__btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--accent-border);
+}
+
+.photo-actions__btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.photo-actions__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.photo-actions__btn--primary {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.photo-actions__btn--primary:hover:not(:disabled) {
+  background: rgba(167, 139, 250, 0.2);
+}
+
+.photo-actions__icon {
+  font-size: 1.1rem;
+}

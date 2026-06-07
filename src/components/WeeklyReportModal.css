@@ -1,0 +1,304 @@
+.weekly-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 8, 16, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.weekly-modal {
+  width: min(100%, 640px);
+  max-height: min(88svh, 860px);
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.weekly-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px 14px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.weekly-modal__title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.06em;
+}
+
+.weekly-modal__range {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+
+.weekly-modal__summary {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.weekly-modal__close {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.weekly-modal__close:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.weekly-modal__intro {
+  padding: 16px 22px 22px;
+  flex-shrink: 0;
+}
+
+.weekly-modal__empty {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background: var(--surface-deep);
+  border: 1px dashed var(--border-strong);
+}
+
+.weekly-modal__stats {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weekly-modal__stats li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-deep);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.weekly-modal__stats li span:first-child {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.weekly-modal__stats li em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 0.7rem;
+  color: var(--accent);
+}
+
+.weekly-modal__stats-more {
+  justify-content: center;
+  color: var(--text-muted) !important;
+  background: transparent !important;
+  border-style: dashed !important;
+}
+
+.weekly-modal__generate {
+  width: 100%;
+  padding: 12px 18px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md);
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.weekly-modal__generate:hover:not(:disabled) {
+  background: rgba(167, 139, 250, 0.22);
+}
+
+.weekly-modal__generate:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.weekly-modal__error {
+  margin: 0 22px 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+}
+
+.weekly-modal__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 22px 18px;
+}
+
+.weekly-modal__body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.weekly-modal__body::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+.weekly-report__opening {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.weekly-report__opening h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.weekly-report__hook {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.weekly-report__setting {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.weekly-report__planet {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-deep);
+}
+
+.weekly-report__planet-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.weekly-report__planet-id {
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+}
+
+.weekly-report__planet-head h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.weekly-report__arrival,
+.weekly-report__weather,
+.weekly-report__object,
+.weekly-report__encounter p,
+.weekly-report__healing p,
+.weekly-report__takeaway,
+.weekly-report__voiceover {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.weekly-report__weather {
+  color: #c4b5fd;
+  font-style: italic;
+}
+
+.weekly-report__dialogue {
+  padding-left: 10px;
+  border-left: 2px solid var(--border-strong);
+}
+
+.weekly-report__meaning {
+  color: var(--text-muted) !important;
+  font-size: 0.8rem !important;
+}
+
+.weekly-report__takeaway {
+  margin-top: 10px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.weekly-report__voiceover {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  line-height: 1.75;
+}
+
+.weekly-report__closing {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(167, 139, 250, 0.08);
+  border: 1px solid var(--accent-border);
+}
+
+.weekly-report__closing p {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.weekly-report__gift {
+  color: var(--text-primary) !important;
+  font-size: 0.95rem !important;
+}
+
+.weekly-report__teaser {
+  margin-bottom: 0 !important;
+  color: var(--accent) !important;
+  font-style: italic;
+}
+
+@media (max-width: 1024px) {
+  .weekly-modal__backdrop {
+    padding: 12px;
+  }
+
+  .weekly-modal {
+    max-height: 92svh;
+  }
+}

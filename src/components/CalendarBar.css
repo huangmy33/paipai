@@ -1,0 +1,135 @@
+.calendar-bar {
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 16px;
+  flex-shrink: 0;
+}
+
+.calendar-bar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.calendar-bar__hint {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.calendar-bar__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.calendar-bar__label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+}
+
+.calendar-bar__month {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.calendar-bar__nav {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.calendar-bar__nav:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.calendar-bar__week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar-bar__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.calendar-bar__day:hover {
+  background: var(--surface-hover);
+}
+
+.calendar-bar__day.selected {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+.calendar-bar__day.today .calendar-bar__date {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.calendar-bar__weekday {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.calendar-bar__date {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.calendar-bar__dot {
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.calendar-bar__day.has-record:not(.selected) .calendar-bar__dot {
+  background: var(--text-muted);
+}
+
+.calendar-bar__count {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  font-size: 0.55rem;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+}

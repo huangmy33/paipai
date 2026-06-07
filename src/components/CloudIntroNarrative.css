@@ -1,0 +1,97 @@
+.cloud-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 20px;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(28, 32, 48, 0.88) 0%,
+    rgba(12, 14, 22, 0.94) 70%
+  );
+  pointer-events: none;
+  text-align: center;
+}
+
+.cloud-intro__line {
+  margin: 0;
+  max-width: 260px;
+  line-height: 1.55;
+  opacity: 0;
+}
+
+.cloud-intro__line--1 {
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: rgba(215, 220, 235, 0.92);
+  letter-spacing: 0.04em;
+  animation: cloud-intro-fade-in 1s ease forwards;
+}
+
+.cloud-intro__line--2 {
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: rgba(145, 152, 175, 0.88);
+  letter-spacing: 0.06em;
+  animation: cloud-intro-fade-in 1s ease 1s forwards;
+}
+
+.cloud-intro__line--3 {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: rgba(255, 225, 165, 0.95);
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 20px rgba(255, 200, 120, 0.35);
+  animation: cloud-intro-highlight 0.5s ease 2s forwards;
+}
+
+@keyframes cloud-intro-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cloud-intro-highlight {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.planet-display.clouds-entering .cloud-eraser {
+  animation: clouds-descend 1.2s ease forwards;
+}
+
+@keyframes clouds-descend {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.planet-display.in-cloud-intro .planet-display__planet-img {
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45)) brightness(1.05);
+  transition: filter 0.8s ease;
+}
+
+.planet-display.clouds-entering .planet-display__planet-img {
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45)) brightness(0.92);
+  transition: filter 1.2s ease;
+}

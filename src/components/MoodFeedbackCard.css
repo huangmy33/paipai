@@ -1,0 +1,137 @@
+.mood-feedback {
+  flex-shrink: 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  background: linear-gradient(
+    145deg,
+    rgba(45, 38, 68, 0.85) 0%,
+    rgba(28, 32, 48, 0.92) 100%
+  );
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+}
+
+.mood-feedback--loading {
+  border-color: rgba(126, 184, 218, 0.35);
+}
+
+.mood-feedback__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.mood-feedback__label {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(196, 181, 253, 0.9);
+  text-transform: uppercase;
+}
+
+.mood-feedback__close {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.mood-feedback__close:hover {
+  color: var(--text-primary);
+}
+
+.mood-feedback__loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.mood-feedback__loading p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.mood-feedback__spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(126, 184, 218, 0.25);
+  border-top-color: rgba(126, 184, 218, 0.9);
+  border-radius: 50%;
+  animation: mood-feedback-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+.mood-feedback__title {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.mood-feedback__summary {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.mood-feedback__details {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mood-feedback__row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.mood-feedback__row dt {
+  margin: 0;
+  font-size: 0.72rem;
+  color: rgba(255, 220, 160, 0.85);
+  font-weight: 600;
+  padding-top: 2px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.mood-feedback__row dd {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.mood-feedback__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.mood-feedback__tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  background: rgba(167, 139, 250, 0.15);
+  color: rgba(216, 200, 255, 0.95);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+}
+
+@keyframes mood-feedback-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

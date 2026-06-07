@@ -1,0 +1,206 @@
+.planet-editor {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  min-height: 100svh;
+  box-sizing: border-box;
+}
+
+.planet-editor__header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.planet-editor__title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #e9d5ff, #a78bfa, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.05em;
+}
+
+.planet-editor__subtitle {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+}
+
+.planet-editor__weekly-btn {
+  margin-top: 14px;
+  padding: 8px 20px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.planet-editor__weekly-btn:hover {
+  background: rgba(167, 139, 250, 0.22);
+}
+
+.planet-editor__weekly-btn:active {
+  transform: scale(0.98);
+}
+
+.planet-editor__main {
+  display: grid;
+  grid-template-columns: 240px 1fr 1fr;
+  grid-template-rows: 1fr;
+  gap: 16px;
+  height: calc(100svh - 160px);
+  min-height: 520px;
+  align-items: stretch;
+}
+
+.planet-editor__main > .mood-history {
+  height: 100%;
+  min-height: 0;
+}
+
+.planet-editor__center,
+.planet-editor__right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+}
+
+.planet-editor__center {
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.planet-editor__center::-webkit-scrollbar {
+  width: 5px;
+}
+
+.planet-editor__center::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+.planet-editor__center .planet-display {
+  flex: 0 0 auto;
+}
+
+.planet-editor__preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.planet-editor__preview img {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.planet-editor__preview span {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.planet-editor__index {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem !important;
+  background: var(--accent-bg);
+  color: var(--accent) !important;
+  border: 1px solid var(--accent-border);
+}
+
+.planet-editor__error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.planet-editor__readonly-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  border-radius: var(--radius-md);
+}
+
+.planet-editor__today-btn {
+  padding: 4px 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.planet-editor__today-btn:hover {
+  background: rgba(167, 139, 250, 0.2);
+}
+
+@media (max-width: 1024px) {
+  .planet-editor {
+    padding: 16px 12px 28px;
+  }
+
+  .planet-editor__header {
+    margin-bottom: 20px;
+  }
+
+  .planet-editor__title {
+    font-size: 1.6rem;
+  }
+
+  .planet-editor__subtitle {
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+  }
+
+  .planet-editor__main {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    height: auto;
+    min-height: unset;
+    gap: 12px;
+  }
+
+  .planet-editor__main > .mood-history {
+    height: auto;
+  }
+
+  .planet-editor__center,
+  .planet-editor__right {
+    height: auto;
+    overflow: visible;
+  }
+}
